@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Background */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('vs1.jpg') no-repeat center/cover;
+    filter: blur(10px);
+    transform: scale(1.1);
+    z-index: -1;
+}
+
+/* Body */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    transition: opacity 0.6s ease;
+}
+
+/* Fade */
+.fade-out {
+    opacity: 0;
+}
+
+/* Header */
+.header {
+    color: white;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Subtext */
+.subtext {
+    color: #ddd;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* Image */
+.image-box {
+    width: 100%;
+    max-width: 260px;
+    padding: 8px;
+    border-radius: 15px;
+    border: 2px solid rgba(255,255,255,0.8);
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    /* 🤍 White glow animation */
+    animation: glowPulse 2.5s infinite alternate;
+}
+
+.image-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* 🤍 Glow Animation */
+@keyframes glowPulse {
+    from {
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    }
+    to {
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                    0 0 35px rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* 👆 Tap effect */
+.image-box:active {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 1),
+                0 0 50px rgba(255, 255, 255, 0.7);
+}
+
+/* Question */
+.question-box {
+    width: 100%;
+    max-width: 300px;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+.question-box p {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+/* Input */
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    text-align: center;
+}
+
+/* Button */
+.crack-btn {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4e91;
+    color: white;
+    cursor: pointer;
+}
+
+/* Effects */
+@keyframes shake {
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
+
+.shake {
+    animation: shake 0.3s;
+}
+
+.success {
+    box-shadow: 0 0 15px #00ff99;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="header">My Dear Birthday Girl 💖</div>
+<div class="subtext">Crack the question to continue 🔐</div>
+
+<div class="image-box">
+    <img src="v9.jpg">
+</div>
+
+<div class="question-box">
+    <p>What do we call this beautiful relation created together? 🥰</p>
+    <input type="text" id="answer" placeholder="Type answer...">
+</div>
+
+<button class="crack-btn" onclick="checkAnswer()">Crack 🔓</button>
+
+<script>
+function checkAnswer() {
+    let input = document.getElementById("answer");
+    let ans = input.value.toLowerCase().trim();
+
+    if (ans === "friendship") {
+        input.classList.add("success");
+        document.body.classList.add("fade-out");
+
+        setTimeout(() => {
+            window.location.href = "2.html";
+        }, 600);
+
+    } else {
+        alert("❌ Wrong answer!");
+        input.classList.add("shake");
+
+        setTimeout(() => {
+            input.classList.remove("shake");
+        }, 300);
+    }
+}
+</script>
+
+</body>
+</html>
